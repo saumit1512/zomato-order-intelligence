@@ -1,0 +1,5 @@
+{
+ "strategy": "rerank",
+ "mrr": 0.8619791666666666,
+ "hit_rate_at_3": 0.875
+}

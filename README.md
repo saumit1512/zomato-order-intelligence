@@ -1,7 +1,7 @@
 # Zomato Order Intelligence Platform (capstone)
 
 Synthetic, fictional exercise. Stack used: Python 3.12, versions pinned in `requirements.txt`.
-(Work in progress: Parts A, B and C complete; Parts D-E to be added.)
+(Work in progress: Parts A, B, C and D complete; Part E to be added.)
 
 ## Reproduce (run from the repository root)
 | # | Command | Result it prints |
@@ -13,8 +13,16 @@ Synthetic, fictional exercise. Stack used: Python 3.12, versions pinned in `requ
 | 5 | `PYTHONPATH=. python scripts/partB_neural.py` | parameter-count assertion, early-stopping epoch, checkpoint check, model comparison; writes `reports/partB_neural_challenger.md`, `models/cancel_mlp.pt` |
 | 6 | `python scripts/write_requirements.py` | pins the exact package versions used into `requirements.txt` |
 | 7 | `PYTHONPATH=. python scripts/partC_segments_anomaly_reco.py` | K table (WCSS, Dunn), PCA, anomaly metrics, recommender RMSE and top-5 lists; writes `reports/partC_customer_intelligence.md` |
+| 8 | `PYTHONPATH=. python scripts/partD_build_index.py` | embedding model, dimension and unit-length assertions, lengths 130 / 142, collection count 18, metadata-filtered query; rebuilds `chroma_store/` |
+| 9 | `PYTHONPATH=. python scripts/partD_retrieval.py` | Hit Rate@3 and MRR for dense, BM25, hybrid and cross-encoder; saves the best retriever |
+| 10 | `PYTHONPATH=. python scripts/partD_rag.py` | threshold sweep over 0.25-0.50, chosen threshold saved to `data/rag_threshold.json` |
+| 11 | `PYTHONPATH=. python scripts/partD_guardrails.py` | input-guard, harmful-content and output-guard tables |
+| 12 | `PYTHONPATH=. python scripts/partD_triage.py` | zero-shot vs few-shot accuracy on the 100 sampled tickets |
+| 13 | `PYTHONPATH=. python scripts/partD_evaluate.py` | judge means, component-wise failure table, human-vs-judge (needs `data/human_grades.json` filled) |
 
 On Windows PowerShell use: `$env:PYTHONPATH="."; python scripts/partA_clean_and_audit.py` (Anaconda Prompt: `set PYTHONPATH=.`).
+
+Part D model paths: on a machine that can download models the scripts use Qwen 2.5 0.5B Instruct, all-MiniLM-L6-v2 and a cross-encoder; otherwise (or with `FORCE_STUB=1`) they use deterministic fallbacks and every report section says which path ran.
 
 Stack used: _record here the Python version and the output of step 6._
 

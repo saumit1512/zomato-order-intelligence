@@ -1,0 +1,5 @@
+{
+ "threshold": 0.3,
+ "combined_correct_behaviour": 0.6666666666666666,
+ "rule": "highest combined rate on the 16 golden + 8 out-of-scope questions; ties -> lower threshold"
+}
