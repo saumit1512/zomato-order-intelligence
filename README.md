@@ -1,7 +1,7 @@
 # Zomato Order Intelligence Platform (capstone)
 
 Synthetic, fictional exercise. Stack used: Python 3.12, versions pinned in `requirements.txt`.
-(Work in progress: Parts A and B complete; Parts C-E to be added.)
+(Work in progress: Parts A, B and C complete; Parts D-E to be added.)
 
 ## Reproduce (run from the repository root)
 | # | Command | Result it prints |
@@ -12,6 +12,7 @@ Synthetic, fictional exercise. Stack used: Python 3.12, versions pinned in `requ
 | 4 | `PYTHONPATH=. python scripts/partB_cancel.py` | class counts, leakage AUC, 5-approach CV table, Gini and SHAP assertions, threshold and test cost; writes `reports/partB_cancel_risk.md`, `models/cancel_pipeline.joblib`, `models/cancel_threshold.json` |
 | 5 | `PYTHONPATH=. python scripts/partB_neural.py` | parameter-count assertion, early-stopping epoch, checkpoint check, model comparison; writes `reports/partB_neural_challenger.md`, `models/cancel_mlp.pt` |
 | 6 | `python scripts/write_requirements.py` | pins the exact package versions used into `requirements.txt` |
+| 7 | `PYTHONPATH=. python scripts/partC_segments_anomaly_reco.py` | K table (WCSS, Dunn), PCA, anomaly metrics, recommender RMSE and top-5 lists; writes `reports/partC_customer_intelligence.md` |
 
 On Windows PowerShell use: `$env:PYTHONPATH="."; python scripts/partA_clean_and_audit.py` (Anaconda Prompt: `set PYTHONPATH=.`).
 
