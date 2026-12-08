@@ -1,13 +1,20 @@
 # Zomato Order Intelligence Platform (capstone)
 
 Synthetic, fictional exercise. Stack used: Python 3.12, versions pinned in `requirements.txt`.
-(Work in progress: Part A complete; Parts B-E to be added.)
+(Work in progress: Parts A and B complete; Parts C-E to be added.)
 
 ## Reproduce (run from the repository root)
 | # | Command | Result it prints |
 |---|---|---|
 | 1 | `python data/generate_data.py` | dataset self-report (12,400 raw order rows, 400 duplicates) |
 | 2 | `PYTHONPATH=. python scripts/partA_clean_and_audit.py` | assertions pass, cleaned rows 11,960, train 9,568 / test 2,392, NumPy-vs-pandas diff < 1e-6, test results, writes `reports/partA_data_audit.md` |
+
+| 3 | `PYTHONPATH=. python scripts/partB_eta.py` | baseline RMSE 14.75, rank check, chosen model, FINAL test RMSE (4.9 min, -67 %), writes `reports/partB_eta_model.md`, `experiments/experiment_log.csv`, `models/eta_pipeline.joblib` |
+| 4 | `PYTHONPATH=. python scripts/partB_cancel.py` | class counts, leakage AUC, 5-approach CV table, Gini assertion, threshold and test cost, SHAP additivity, writes `reports/partB_cancel_risk.md`, `models/cancel_pipeline.joblib`, `models/cancel_threshold.json` |
+| 5 | `PYTHONPATH=. python scripts/partB_neural.py` | parameter-count assertion, early stopping epoch, checkpoint check, model comparison, writes `reports/partB_neural_challenger.md`, `models/cancel_mlp.pt` |
+| 6 | `python scripts/write_requirements.py` | pins the exact package versions you used into `requirements.txt` |
+
+Stack used: record here the output of step 6 (Python version and pinned packages).
 
 On Windows PowerShell use: `$env:PYTHONPATH="."; python scripts/partA_clean_and_audit.py`
 
