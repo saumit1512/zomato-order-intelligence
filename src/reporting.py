@@ -18,3 +18,19 @@ def write_fragment(order, text):
     body = "\n".join(open(p, encoding="utf-8").read() for p in frags)
     with open(REPORT, "w", encoding="utf-8") as f:
         f.write(HEADER + "\n" + body)
+
+
+REPORT_E = "reports/partE_serving_and_responsible_ai.md"
+PARTS_E = "reports/partE_parts"
+HEADER_E = ("# Part E - Serving, MLOps, monitoring and responsible AI\n\n"
+            "Assembled from the fragments written by `scripts/partE_drift.py`, `scripts/partE_responsible_ai.py` and `scripts/partE_verify.py`. "
+            "Every number comes from those scripts; the verbatim command outputs are in `docs/verification_log.md`.\n")
+
+
+def write_fragment_e(order, text):
+    os.makedirs(PARTS_E, exist_ok=True)
+    with open(f"{PARTS_E}/{order}.md", "w", encoding="utf-8") as f:
+        f.write(text.rstrip() + "\n")
+    body = "\n".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(f"{PARTS_E}/*.md")))
+    with open(REPORT_E, "w", encoding="utf-8") as f:
+        f.write(HEADER_E + "\n" + body)

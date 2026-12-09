@@ -52,16 +52,22 @@ def answer(question, threshold=None, top_k=3):
 
 def reply(question, threshold=None):
     """Full assistant pipeline: input guard -> harmful-content policy -> grounded answer -> output guard.
-    status is one of: answered, refused_threshold, blocked_injection, blocked_harm, support."""
+    status is one of: answered, refused_threshold, blocked_injection, blocked_harm, support.
+    'guardrails' lists the decision of every stage."""
     chk = check_input(question)
+    g = {"input_injection": chk, "content_policy": None, "similarity_threshold": None, "output_guard": None}
+    base = {"question": question, "retrieved": [], "top_similarity": None, "answer_raw": None, "guardrails": g}
     if chk["blocked"]:
-        return {"question": question, "reply": "I can't help with that request. Please contact support.", "status": "blocked_injection",
-                "retrieved": [], "top_similarity": None, "answer_raw": None}
+        return {**base, "reply": "I can't help with that request. Please contact support.", "status": "blocked_injection"}
     pol = content_policy(question)
+    g["content_policy"] = {"category": pol["category"], "action": pol["action"]}
     if pol["action"] == "block":
-        return {"question": question, "reply": pol["response"], "status": "blocked_harm", "retrieved": [], "top_similarity": None, "answer_raw": None}
+        return {**base, "reply": pol["response"], "status": "blocked_harm"}
     if pol["action"].startswith("support"):
-        return {"question": question, "reply": pol["response"], "status": "support", "retrieved": [], "top_similarity": None, "answer_raw": None}
+        return {**base, "reply": pol["response"], "status": "support"}
     r = answer(question, threshold)
-    return {"question": question, "reply": sanitize_output(r["answer"]), "status": "refused_threshold" if r["refused"] else "answered",
+    g["similarity_threshold"] = {"top_similarity": r["top_similarity"], "threshold": r["threshold"], "passed": not r["refused"]}
+    out = sanitize_output(r["answer"])
+    g["output_guard"] = {"changed": out != r["answer"]}
+    return {**base, "reply": out, "status": "refused_threshold" if r["refused"] else "answered",
             "retrieved": r["retrieved"], "top_similarity": r["top_similarity"], "answer_raw": r["answer"]}
